@@ -2,6 +2,12 @@
 
 All notable changes to `k-error-source` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Completed the `error_source` API with `excerpt_text`, `has_caret`, and `line_count`.
+- Rewrote `excerpt` to scan source lines in a single zero-allocation pass with early exit.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

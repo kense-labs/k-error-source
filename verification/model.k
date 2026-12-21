@@ -13,8 +13,9 @@ fn main() {
         if want {
             var first = 9; var last = 0;
             for j in 4 { if j + radius >= i && j <= i + radius { if starts[j] < first { first = starts[j]; } last = stops[j]; } }
-            ok = x.start == first && x.end == last && x.root == 0 && x.caret == (if col == 0 { -1 } else { starts[i] + col - 1 });
+            ok = x.start == first && x.end == last && x.root == 0 && x.caret == (if col == 0 { -1 } else { starts[i] + col - 1 }) && error_source::has_caret(x) == (col != 0);
         }
         law(k, want, rc == 0, ok && frames[0].code == 7); k += 1;
     } } }
+    law(k, true, error_source::line_count("ab\ncde\n\nf") == 4, true);
 }

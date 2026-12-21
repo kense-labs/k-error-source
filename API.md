@@ -3,8 +3,11 @@
 建议导入名为 `error_source`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-excerpt(input, options) -> Result
-source_diagnostic(error) -> Diagnostic
+excerpt(frames, at, file, src, radius, out) -> i64
+excerpt_text(src, excerpt) -> const u8[:]
+has_caret(excerpt) -> bool
+line_count(src) -> i64
+source_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
