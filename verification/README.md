@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `1138df4f6bd9fa6b0f2f68b9136abb0b14a5f801`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `6a85f9b111dfb94d5c26afda5b5b9a664d3e7332`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为沿原因链选择最近的同名文件位置，返回上下文原文字节范围、光标与根因索引。支持 CR、LF、CRLF，一基字节列或零表示未知，半径 0–1000 行。拒绝落在 UTF-8 续字节上的光标。由调用者提供源码，不做文件访问、完整编码校验或终端列宽转换。
-- [独立判据及枚举](model.k) 生成 144 个观察值，期望为真的有 56 个，为假的有 88 个。
+- [独立判据及枚举](model.k) 生成 145 个观察值，期望为真的有 57 个，为假的有 88 个。
 - 输入边界为四行固定文本含空行，行号和列号分别 0–5，半径 0–3，以手工行界和逐行筛选核对范围、光标及错误隔离。端到端另测三层链、汉字、混合换行、位置缺失和重放。
-- 契约文件 SHA-256 为 `47fb47ba25f6dd2ad3e15cc77e12b53f928db46122afdc755e293eb2fa0db5de`。
+- 契约文件 SHA-256 为 `3814b79e4b4f69a1e61e4dc9716d98f830380137d286ebf21debc84f93bbb715`。
 
 ## 结果
 
 ```text
-states: 287 generated, 144 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=143 Evaluate=143
-VERDICT: PASS
 states: 289 generated, 145 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=144 Evaluate=144
+VERDICT: PASS
+states: 291 generated, 146 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=145 Evaluate=145
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `f.column > ends[i]` 改为 `f.column >= ends[i]` 后，第 36 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if f.column > target_end - target_start + 1 { return 5; }` 改为 `if f.column >= target_end - target_start + 1 { return 5; }` 后，第 36 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
